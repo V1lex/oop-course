@@ -45,25 +45,25 @@ std::weak_ptr<const Station> Tree::find(const Station& key) const noexcept {
 }
 
 bool Tree::remove(const Station& key) {
-    auto* link = &root_;
-    while (*link && !(key == *(*link)->value)) {
-        link = key < *(*link)->value ? &(*link)->left : &(*link)->right;
+    auto* p = &root_;
+    while (*p && !(key == *(*p)->value)) {
+        p = key < *(*p)->value ? &(*p)->left : &(*p)->right;
     }
-    if (!*link) {
+    if (!*p) {
         return false;
     }
-    if (!(*link)->left) {
-        auto next = std::move((*link)->right);
-        *link = std::move(next);
-    } else if (!(*link)->right) {
-        auto next = std::move((*link)->left);
-        *link = std::move(next);
+    if (!(*p)->left) {
+        auto next = std::move((*p)->right);
+        *p = std::move(next);
+    } else if (!(*p)->right) {
+        auto next = std::move((*p)->left);
+        *p = std::move(next);
     } else {
-        auto* min_right_link = &(*link)->right;
+        auto* min_right_link = &(*p)->right;
         while ((*min_right_link)->left) {
             min_right_link = &(*min_right_link)->left;
         }
-        (*link)->value = std::move((*min_right_link)->value);
+        (*p)->value = std::move((*min_right_link)->value);
         auto next = std::move((*min_right_link)->right);
         *min_right_link = std::move(next);
     }
