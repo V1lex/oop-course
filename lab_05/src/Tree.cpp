@@ -15,17 +15,17 @@ Tree& Tree::operator=(Tree&& other) noexcept {
 }
 
 bool Tree::insert(const Station& station) {
-    auto* link = &root_;
-    while (*link) {
-        if (station < *(*link)->value) {
-            link = &(*link)->left;
-        } else if (*(*link)->value < station) {
-            link = &(*link)->right;
+    auto* p = &root_;
+    while (*p) {
+        if (station < *(*p)->value) {
+            p = &(*p)->left;
+        } else if (*(*p)->value < station) {
+            p = &(*p)->right;
         } else {
             return false;
         }
     }
-    *link = std::make_unique<Node>(station);
+    *p = std::make_unique<Node>(station);
     ++size_;
     return true;
 }
